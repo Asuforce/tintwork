@@ -15,7 +15,7 @@ tintwork/
 Vite or Astro, from a git tag:
 
 ```sh
-npm install github:Asuforce/tintwork#v0.1.1
+npm install github:Asuforce/tintwork#v0.2.0
 ```
 
 ```js
@@ -38,6 +38,7 @@ Dark is the default. `:root[data-theme="light"]` overrides the colors that chang
 | Text | `--text`, `--text-soft`, `--muted` |
 | Accent | `--accent`, `--on-accent`, `--accent-text`, `--focus`, `--thumb` |
 | Font | `--font`, `--display`, `--mono` |
+| Type roles (opt-in) | `--tw-type-body` (1rem), `--tw-type-support` (0.875rem), `--tw-type-label` (0.8125rem) |
 | Layout | `--nav-h`, `--gutter` |
 | Motion | `--ease` |
 
@@ -46,6 +47,32 @@ Dark is the default. `:root[data-theme="light"]` overrides the colors that chang
 The theme attribute is set by the site. tintwork ships no script.
 
 The font stacks end with Japanese fallbacks because none of the bundled fonts cover Japanese glyphs.
+
+## Type and labels
+
+Use the type roles in app-level CSS; importing the tokens does not change
+existing text sizes. Keep ordinary names and metadata as text, not pills.
+Use a visible word for meaningful status (not color alone); the app decides
+what counts as a status and how or whether to announce it.
+
+```html
+<p class="entry-meta">Updated by <strong>Aki</strong></p>
+<p class="entry-status">Needs review</p>
+<p class="entry-value">¥12,345</p>
+```
+
+```css
+.entry-meta { color: var(--text-soft); font-size: var(--tw-type-support); }
+.entry-status {
+  border-inline-start: 2px solid currentColor;
+  padding-inline-start: 0.5rem;
+  font-size: var(--tw-type-label);
+}
+.entry-value { font-variant-numeric: tabular-nums; }
+```
+
+Use tabular figures where changing or aligned values need stable digit widths;
+keep the existing font unless the app has a reason to use `--mono`.
 
 ## Fonts
 
@@ -68,7 +95,8 @@ See `docs/DESIGN.md` for the design notes (Japanese).
 ## Optional navigation
 
 Import `@asuforce/tintwork/components/navigation.css` after tokens and base.
-Existing sites are unaffected until they add the classes.
+The styles apply only to the navigation classes. In v0.2.0 their
+outer surface and links are square by default.
 
 ```text
 tintwork: surface → items → link states
@@ -96,3 +124,19 @@ uses blue and keyboard focus uses `--focus`. Clear surfaces fall back to an
 opaque background without backdrop filtering. Override tokens on the nav
 when a site needs another surface. Keep long labels readable by selecting
 an appropriate layout rather than shrinking them.
+
+## Upgrading from v0.1.1 to v0.2.0
+
+Navigation changed from a 12px outer radius / 8px link radius to square
+corners. Remove local zero-radius overrides if they only reproduce the new
+default. To keep a rounded appearance, set the two radii in site CSS loaded
+after Tintwork. For example:
+
+```css
+.my-nav.tw-nav { border-radius: 12px; }
+.my-nav .tw-nav__link { border-radius: 8px; }
+```
+
+The import paths, theme colors and link states are unchanged. Sites that
+only import fonts, tokens and base have no visual change without opting in
+to a new type role. Stay on v0.1.1 if you are not ready to migrate.

@@ -1,6 +1,6 @@
 {
   "name": "@asuforce/tintwork",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Design tokens, base styles and web fonts shared across asuforce sites",
   "license": "MIT",
   "repository": {
