@@ -26,6 +26,17 @@
   --tw-type-support: 0.875rem;
   --tw-type-label: 0.8125rem;
 
+  --tw-space-4:  4px;
+  --tw-space-6:  6px;
+  --tw-space-8:  8px;
+  --tw-space-10: 10px;
+  --tw-space-12: 12px;
+  --tw-space-14: 14px;
+  --tw-space-16: 16px;
+  --tw-space-24: 24px;
+  --tw-space-32: 32px;
+  --tw-space-48: 48px;
+
   --nav-h:     56px;
   --gutter:    clamp(16px, 4vw, 48px);
 
