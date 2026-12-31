@@ -22,9 +22,13 @@
   --display:   'D-DIN', 'Archivo', system-ui, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
   --mono:      'JetBrains Mono', ui-monospace, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', monospace;
 
+  --tw-type-heading-lg: 1.5rem;
+  --tw-type-heading-md: 1.25rem;
+  --tw-type-heading-sm: 1.125rem;
   --tw-type-body: 1rem;
   --tw-type-support: 0.875rem;
   --tw-type-label: 0.8125rem;
+  --tw-type-caption: 0.75rem;
 
   --tw-space-4:  4px;
   --tw-space-6:  6px;
