@@ -40,12 +40,15 @@ Dark is the default. `:root[data-theme="light"]` overrides the colors that chang
 | Status colors (opt-in) | Warning `--tw-warn-text`, `--tw-warn-bg` · Danger/error `--tw-err-text`, `--tw-err-bg` · Success `--tw-ok-text`, `--tw-ok-bg` |
 | Font | `--font`, `--display`, `--mono` |
 | Type roles (opt-in) | `--tw-type-body` (1rem), `--tw-type-support` (0.875rem), `--tw-type-label` (0.8125rem) |
+| Spacing (opt-in) | Base: `--tw-space-4` (4px), `--tw-space-8` (8px), `--tw-space-12` (12px), `--tw-space-16` (16px), `--tw-space-24` (24px), `--tw-space-32` (32px), `--tw-space-48` (48px) · Dense half-steps: `--tw-space-6` (6px), `--tw-space-10` (10px), `--tw-space-14` (14px) |
 | Layout | `--nav-h`, `--gutter` |
 | Motion | `--ease` |
 
 `--accent` is a neon fill and reads poorly on the light background, so use `--accent-text` when the accent colors text.
 
 The theme attribute is set by the site. tintwork ships no script.
+
+Spacing tokens are opt-in and theme-independent: 4/8/12/16/24/32/48px form the base scale, and 6/10/14px are half-steps for dense UI. Importing the tokens alone leaves existing styles unchanged.
 
 The font stacks end with Japanese fallbacks because none of the bundled fonts cover Japanese glyphs.
 
