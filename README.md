@@ -37,6 +37,7 @@ Dark is the default. `:root[data-theme="light"]` overrides the colors that chang
 | Surface | `--bg`, `--surface`, `--rule` |
 | Text | `--text`, `--text-soft`, `--muted` |
 | Accent | `--accent`, `--on-accent`, `--accent-text`, `--focus`, `--thumb` |
+| Status colors (opt-in) | Warning `--tw-warn-text`, `--tw-warn-bg` · Danger/error `--tw-err-text`, `--tw-err-bg` · Success `--tw-ok-text`, `--tw-ok-bg` |
 | Font | `--font`, `--display`, `--mono` |
 | Type roles (opt-in) | `--tw-type-body` (1rem), `--tw-type-support` (0.875rem), `--tw-type-label` (0.8125rem) |
 | Layout | `--nav-h`, `--gutter` |
@@ -55,6 +56,11 @@ existing text sizes. Keep ordinary names and metadata as text, not pills.
 Use a visible word for meaningful status (not color alone); the app decides
 what counts as a status and how or whether to announce it.
 
+To color a status, pair its `-text` and `-bg` tokens in app-level CSS and keep
+a visible label such as “Needs review”. Each pair meets WCAG AA contrast for
+normal text in both themes. Importing the tokens alone leaves existing styles
+unchanged.
+
 ```html
 <p class="entry-meta">Updated by <strong>Aki</strong></p>
 <p class="entry-status">Needs review</p>
@@ -64,6 +70,8 @@ what counts as a status and how or whether to announce it.
 ```css
 .entry-meta { color: var(--text-soft); font-size: var(--tw-type-support); }
 .entry-status {
+  color: var(--tw-warn-text);
+  background-color: var(--tw-warn-bg);
   border-inline-start: 2px solid currentColor;
   padding-inline-start: 0.5rem;
   font-size: var(--tw-type-label);
