@@ -50,12 +50,17 @@ asuforce.com の `:root` のうち、サイトを問わず使えるものだけ�
 | アクセント（文字） | `--accent-text` | #c0fe04 | #4a6800 |
 | フォーカスの輪 | `--focus` | #c0fe04 | #111111 |
 | スクロールバー | `--thumb` | #c0fe04 | #111111 |
+| 警告（文字／背景、任意） | `--tw-warn-text`、`--tw-warn-bg` | #f5c66c / #302612 | #7a5200 / #fff1d6 |
+| 危険・エラー（文字／背景、任意） | `--tw-err-text`、`--tw-err-bg` | #ffacac / #351c20 | #b3261e / #fce8e7 |
+| 成功（文字／背景、任意） | `--tw-ok-text`、`--tw-ok-bg` | #6fcf97 / #16291e | #1a6b3c / #e6f3ea |
 | フォント | `--font`、`--display`、`--mono` | 下の表 | |
 | 文字の役割（任意） | `--tw-type-body`、`--tw-type-support`、`--tw-type-label` | 1rem、0.875rem、0.8125rem | 同じ |
 | レイアウト | `--nav-h`、`--gutter` | 56px、clamp(16px, 4vw, 48px) | |
 | 動き | `--ease` | cubic-bezier(0.16, 1, 0.3, 1) | |
 
 ライトの切り替えは `:root[data-theme="light"]` で行う。属性を付ける script は各サイトが持つ。
+
+状態色を使う場合は、同じ状態の文字色と背景色を利用側の CSS で指定し、「要確認」などの文言を表示する。各組み合わせは両テーマで通常サイズの文字に対する WCAG AA のコントラスト比（4.5:1 以上）を満たす。読み込みだけでは状態色は適用されない。
 
 ## 文字の役割
 

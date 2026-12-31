@@ -11,6 +11,13 @@
   --focus:     #c0fe04;
   --thumb:     #c0fe04;
 
+  --tw-warn-text: #f5c66c;
+  --tw-warn-bg:   #302612;
+  --tw-err-text:  #ffacac;
+  --tw-err-bg:    #351c20;
+  --tw-ok-text:   #6fcf97;
+  --tw-ok-bg:     #16291e;
+
   --font:      'Archivo', system-ui, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
   --display:   'D-DIN', 'Archivo', system-ui, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
   --mono:      'JetBrains Mono', ui-monospace, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', monospace;
@@ -36,6 +43,13 @@
   --accent-text: #4a6800;
   --focus:     #111111;
   --thumb:     #111111;
+
+  --tw-warn-text: #7a5200;
+  --tw-warn-bg:   #fff1d6;
+  --tw-err-text:  #b3261e;
+  --tw-err-bg:    #fce8e7;
+  --tw-ok-text:   #1a6b3c;
+  --tw-ok-bg:     #e6f3ea;
 
   color-scheme: light;
 }
