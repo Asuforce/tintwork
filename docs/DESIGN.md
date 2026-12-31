@@ -54,7 +54,7 @@ asuforce.com の `:root` のうち、サイトを問わず使えるものだけ�
 | 危険・エラー（文字／背景、任意） | `--tw-err-text`、`--tw-err-bg` | #ffacac / #351c20 | #b3261e / #fce8e7 |
 | 成功（文字／背景、任意） | `--tw-ok-text`、`--tw-ok-bg` | #6fcf97 / #16291e | #1a6b3c / #e6f3ea |
 | フォント | `--font`、`--display`、`--mono` | 下の表 | |
-| 文字の役割（任意） | `--tw-type-body`、`--tw-type-support`、`--tw-type-label` | 1rem、0.875rem、0.8125rem | 同じ |
+| 文字の役割（任意） | `--tw-type-heading-lg`、`--tw-type-heading-md`、`--tw-type-heading-sm`、`--tw-type-body`、`--tw-type-support`、`--tw-type-label`、`--tw-type-caption` | 1.5rem、1.25rem、1.125rem、1rem、0.875rem、0.8125rem、0.75rem | 同じ |
 | 余白（任意） | `--tw-space-4`、`--tw-space-6`、`--tw-space-8`、`--tw-space-10`、`--tw-space-12`、`--tw-space-14`、`--tw-space-16`、`--tw-space-24`、`--tw-space-32`、`--tw-space-48` | 基本 4/8/12/16/24/32/48px、密なUI用半段 6/10/14px | 同じ |
 | レイアウト | `--nav-h`、`--gutter` | 56px、clamp(16px, 4vw, 48px) | |
 | 動き | `--ease` | cubic-bezier(0.16, 1, 0.3, 1) | |
@@ -67,7 +67,21 @@ asuforce.com の `:root` のうち、サイトを問わず使えるものだけ�
 
 ## 文字の役割
 
-共通トークンは本文・補足・ラベルの大きさを明示して使うためのもの。読み込んだだけで既存の文字サイズは変えない。見出しと主要な数値の階層は利用側で決める。
+共通トークンは、見出し・本文・補足・ラベル・キャプションの大きさを明示して使うための任意利用の値で、両テーマで共通。読み込んだだけで既存の文字サイズは変わらない。24px を超える大きな見出しや主要な数値の階層は利用側で決める。
+
+| トークン | サイズ | 用途 | 推奨 line-height（目安） |
+|---|---|---|---|
+| `--tw-type-heading-lg` | 1.5rem（24px） | セクション見出し | 1.25〜1.35 |
+| `--tw-type-heading-md` | 1.25rem（20px） | 中見出し | 1.25〜1.35 |
+| `--tw-type-heading-sm` | 1.125rem（18px） | 小見出し・カード見出し | 1.3〜1.4 |
+| `--tw-type-body` | 1rem（16px） | 本文 | 1.5〜1.6 |
+| `--tw-type-support` | 0.875rem（14px） | 補足文・メタ情報 | 1.5〜1.6 |
+| `--tw-type-label` | 0.8125rem（13px） | UI ラベル・状態文言 | 1.35〜1.45 |
+| `--tw-type-caption` | 0.75rem（12px） | 注記・キャプション | 1.35〜1.45 |
+
+- 11px は新設せず `--tw-type-caption`（12px）へ寄せる。
+- 15px は新設せず、役割に応じて `--tw-type-body`（16px）または `--tw-type-support`（14px）へ寄せる。
+- `line-height` はトークン化せず、上の推奨目安を利用側の CSS で指定する。
 
 人名や更新情報は、操作や状態と誤認しないように文字で表示する。意味のある状態には短い文言を添え、色だけでは区別しない。金額や日付など桁を比較する表示には `font-variant-numeric: tabular-nums` を使い、等幅書体までは強制しない。
 

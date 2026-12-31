@@ -39,7 +39,7 @@ Dark is the default. `:root[data-theme="light"]` overrides the colors that chang
 | Accent | `--accent`, `--on-accent`, `--accent-text`, `--focus`, `--thumb` |
 | Status colors (opt-in) | Warning `--tw-warn-text`, `--tw-warn-bg` · Danger/error `--tw-err-text`, `--tw-err-bg` · Success `--tw-ok-text`, `--tw-ok-bg` |
 | Font | `--font`, `--display`, `--mono` |
-| Type roles (opt-in) | `--tw-type-body` (1rem), `--tw-type-support` (0.875rem), `--tw-type-label` (0.8125rem) |
+| Type roles (opt-in) | Headings: `--tw-type-heading-lg` (1.5rem / 24px), `--tw-type-heading-md` (1.25rem / 20px), `--tw-type-heading-sm` (1.125rem / 18px) · Body & UI: `--tw-type-body` (1rem / 16px), `--tw-type-support` (0.875rem / 14px), `--tw-type-label` (0.8125rem / 13px), `--tw-type-caption` (0.75rem / 12px) |
 | Spacing (opt-in) | Base: `--tw-space-4` (4px), `--tw-space-8` (8px), `--tw-space-12` (12px), `--tw-space-16` (16px), `--tw-space-24` (24px), `--tw-space-32` (32px), `--tw-space-48` (48px) · Dense half-steps: `--tw-space-6` (6px), `--tw-space-10` (10px), `--tw-space-14` (14px) |
 | Layout | `--nav-h`, `--gutter` |
 | Motion | `--ease` |
@@ -55,7 +55,18 @@ The font stacks end with Japanese fallbacks because none of the bundled fonts co
 ## Type and labels
 
 Use the type roles in app-level CSS; importing the tokens does not change
-existing text sizes. Keep ordinary names and metadata as text, not pills.
+existing text sizes. All seven roles are opt-in and theme-independent:
+`--tw-type-heading-lg` (1.5rem / 24px), `--tw-type-heading-md` (1.25rem / 20px),
+`--tw-type-heading-sm` (1.125rem / 18px), `--tw-type-body` (1rem / 16px),
+`--tw-type-support` (0.875rem / 14px), `--tw-type-label` (0.8125rem / 13px),
+and `--tw-type-caption` (0.75rem / 12px).
+
+11px and 15px are not added as separate tokens: map 11px to
+`--tw-type-caption` (12px), and map 15px to `--tw-type-body` (16px) or
+`--tw-type-support` (14px) depending on role. `line-height` is not tokenized;
+see `docs/DESIGN.md` for recommended guidelines.
+
+Keep ordinary names and metadata as text, not pills.
 Use a visible word for meaningful status (not color alone); the app decides
 what counts as a status and how or whether to announce it.
 
